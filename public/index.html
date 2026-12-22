@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="跟着以色列安息日读经表，每周读一段托拉。希伯来文、中文和英文五经对照，支持经文检索、节期日历与本地笔记。">
+  <title>ShalomDaddy · 每周托拉</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/calendar.js" defer></script>
+  <script src="assets/editorial.js" defer></script>
+  <script src="assets/reader.js" defer></script>
+  <script src="assets/genesis.js" defer></script>
+  <script src="assets/exodus.js" defer></script>
+  <script src="assets/leviticus.js" defer></script>
+  <script src="assets/numbers.js" defer></script>
+  <script src="assets/deuteronomy.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#reading">跳到经文</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top" id="brand" aria-label="ShalomDaddy 每周托拉首页">
+        <span class="brand-mark" lang="he" aria-hidden="true">ת</span>
+        <span class="brand-words"><strong>每周托拉</strong><small>SHALOMDADDY</small></span>
+      </a>
+      <nav class="main-nav" aria-label="网站导航">
+        <a href="#reading" id="current-nav">本周经文</a>
+        <button type="button" id="open-search" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>查经文</button>
+        <a href="#calendar">全年读经</a>
+        <a href="#festivals">犹太节期</a>
+        <a href="#notes">共读笔记</a>
+      </nav>
+      <label class="region-select">
+        <span class="calendar-icon" aria-hidden="true"></span>
+        <select id="region" aria-label="读经地区">
+          <option value="il">以色列历</option>
+          <option value="diaspora">海外历</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-kicker"><span></span><span id="hero-kicker">每周托拉</span></p>
+        <h1 id="hero-title">每周托拉</h1>
+        <p class="hero-name"><span id="hero-he" lang="he" dir="rtl"></span><span class="hero-divider"></span><span id="hero-en"></span></p>
+        <p class="hero-intro" id="hero-intro"></p>
+        <div class="hero-actions">
+          <a class="button primary" href="#reading">开始阅读</a>
+          <a class="hero-link" href="#guide">经文导读</a>
+        </div>
+      </div>
+      <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Closeup_of_Torah_Scroll.jpg" target="_blank" rel="noopener noreferrer">托拉卷轴 · Jacob Gucker</a>
+    </section>
+
+    <p id="outside" class="notice" hidden></p>
+    <div class="week-bar" aria-label="安息日与周次">
+      <div class="week-date">
+        <span class="date-tile" aria-hidden="true"><strong id="week-day"></strong><small id="week-month"></small></span>
+        <div><time id="week-date"></time><p id="week-hdate"></p></div>
+      </div>
+      <div class="week-actions">
+        <button class="plain-button" id="previous" type="button"><span aria-hidden="true">←</span> 上一周</button>
+        <button class="plain-button return-week" id="return-week" type="button" hidden>回本周</button>
+        <button class="plain-button" id="next" type="button">下一周 <span aria-hidden="true">→</span></button>
+        <button class="plain-button share" id="share" type="button"><span class="share-icon" aria-hidden="true">↗</span> 分享</button>
+      </div>
+    </div>
+    <div class="share-detail" id="share-detail" hidden>
+      <label for="share-url">这周的阅读链接</label>
+      <input type="url" id="share-url" readonly>
+    </div>
+    <span class="visually-hidden" role="status" id="live-status"></span>
+    <noscript><p class="notice">启用 JavaScript 后可以切换周次、阅读完整经文及使用笔记。</p></noscript>
+
+    <div class="reading-grid">
+      <section class="reader card" aria-labelledby="reading-heading" id="reading">
+        <header class="reader-heading">
+          <div><p class="eyebrow">经文阅读</p><h2 id="reading-heading"></h2></div>
+          <fieldset class="view-switch" aria-label="选择经文语言">
+            <legend class="visually-hidden">经文语言</legend>
+            <label><input type="radio" name="language" value="all" checked><span>三语<b class="full-label">对照</b></span></label>
+            <label><input type="radio" name="language" value="both"><span>中希<b class="full-label">对照</b></span></label>
+            <label><input type="radio" name="language" value="zh"><span>中文</span></label>
+            <label><input type="radio" name="language" value="he"><span lang="he">עברית</span></label>
+            <label><input type="radio" name="language" value="en"><span lang="en">English</span></label>
+          </fieldset>
+        </header>
+        <div class="reading-range" id="range-switch" hidden></div>
+        <div class="verse-area" id="verse-area" aria-busy="true">
+          <p class="muted">正在载入经文…</p>
+        </div>
+        <div class="reader-actions">
+          <button class="button outline" id="expand" type="button" aria-controls="verse-area" aria-expanded="false">展开全段 </button>
+          <a class="text-action" id="reading-reference" href="https://www.hebcal.com/" target="_blank" rel="noopener noreferrer">查阅读经分段 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="reader-note" id="reader-note">节号分别按希伯来底本与中文和合本显示。</p>
+      </section>
+
+      <aside class="reading-aside" aria-label="接下来的经文">
+        <section class="card upcoming-card" aria-labelledby="upcoming-heading">
+          <div class="section-top"><h2 id="upcoming-heading">接下来读</h2><a class="text-action" href="#calendar" aria-label="查看全年读经表">全年 <span aria-hidden="true">↗</span></a></div>
+          <div id="upcoming" class="upcoming-list"></div>
+        </section>
+        <section class="calendar-note" aria-labelledby="calendar-note-heading">
+          <span class="gold-rule" aria-hidden="true"></span>
+          <h2 id="calendar-note-heading">一年读完摩西五经</h2>
+          <p>传统年读经把托拉分成 54 个经段。部分周次合读两段，逢节期可能有特别读法。以色列与海外在个别安息日的篇目也会不同。</p>
+        </section>
+      </aside>
+    </div>
+
+    <div class="study-grid">
+      <section class="card guide" id="guide" aria-labelledby="guide-heading">
+        <p class="eyebrow">经文导读</p>
+        <h2 id="guide-heading"></h2>
+        <p class="guide-intro" id="guide-intro"></p>
+        <div class="guide-points" id="guide-points"></div>
+        <div class="guide-sources" id="guide-sources" hidden></div>
+        <a class="text-action" id="guide-reference" href="https://www.sefaria.org/calendars" target="_blank" rel="noopener noreferrer">延伸阅读 <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="notes" id="notes" aria-labelledby="notes-heading">
+        <p class="eyebrow">共读笔记</p>
+        <h2 id="notes-heading">读完，留一个问题</h2>
+        <p class="prompt" id="note-prompt"></p>
+        <form id="note-form">
+          <label for="note">我的读经笔记</label>
+          <textarea id="note" maxlength="1000" rows="4" placeholder="记下一句话、一个问题，或值得再读的一节。"></textarea>
+          <div class="note-actions"><button type="submit" class="button primary">保存笔记</button><button class="export" type="button" id="export-notes">导出全部笔记</button><span id="note-status" role="status">仅保存在这台设备</span></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="calendar-section" id="calendar" aria-labelledby="calendar-heading">
+      <header class="section-heading">
+        <div><p class="eyebrow">读经日历</p><h2 id="calendar-heading">全年读经表</h2><p>从创世记到申命记，按安息日找回任一周的经段。</p></div>
+        <div class="calendar-controls">
+          <label class="visually-hidden" for="calendar-year">希伯来历年</label>
+          <select id="calendar-year"></select>
+          <label class="visually-hidden" for="calendar-search">搜索读经表</label>
+          <input type="search" id="calendar-search" placeholder="搜索篇名、经卷或日期">
+        </div>
+      </header>
+      <div class="card calendar-card">
+        <table>
+          <thead><tr><th scope="col">阅读日期</th><th scope="col">经段</th><th scope="col" class="range-column">读经范围</th><th scope="col"><span class="visually-hidden">阅读</span></th></tr></thead>
+          <tbody id="calendar-body"></tbody>
+        </table>
+        <p class="calendar-empty" id="calendar-empty" hidden>没有符合的经段。可以试试「创世记」或「Vayetzei」。</p>
+        <div class="calendar-footer"><button class="plain-button" id="calendar-prev" type="button">← 上一页</button><span id="calendar-page" aria-live="polite"></span><button class="plain-button" id="calendar-next" type="button">下一页 →</button></div>
+      </div>
+    </section>
+
+    <section class="festival-section" id="festivals" aria-labelledby="festivals-heading">
+      <header class="section-heading"><div><p class="eyebrow">犹太节期</p><h2 id="festivals-heading">节期与阅读</h2><p id="festival-subtitle">按以色列历查看接下来的节期。时间按当地傍晚标示。</p></div><button class="plain-button" id="festival-more" type="button" aria-expanded="false" aria-controls="festival-list">显示更多节期 ↓</button></header>
+      <div class="festival-list" id="festival-list"></div>
+    </section>
+  </main>
+
+  <dialog id="lookup" aria-labelledby="lookup-title">
+    <div class="lookup-header">
+      <div class="section-top">
+        <h2 id="lookup-title">查经文</h2>
+        <button type="button" id="close-search" aria-label="关闭查经窗口">关闭</button>
+      </div>
+      <form id="search-form" role="search">
+        <input id="query" type="search" maxlength="120" autocomplete="off" dir="auto" aria-label="搜索五经" placeholder="关键词或章节，如 创 49:27" autofocus required>
+        <button type="submit" class="button primary">查找</button>
+      </form>
+      <div class="quick" aria-label="示例">
+        <button type="button" data-query="便雅悯">便雅悯</button>
+        <button type="button" data-query="Gen 49:27">Gen 49:27</button>
+        <button type="button" lang="he" dir="rtl" data-query="בראשית">בראשית</button>
+      </div>
+      <p class="muted" id="lookup-info" role="status"></p>
+    </div>
+    <div id="matches"></div>
+    <button class="button outline" type="button" id="more-matches" hidden>载入更多</button>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><a class="brand" href="#top"><span class="brand-mark" lang="he" aria-hidden="true">ת</span><span class="brand-words"><strong>每周托拉</strong><small>SHALOMDADDY</small></span></a><p>ShalomDaddy Torah · 每周一段，读完摩西五经。</p></div>
+      <details class="credits" id="credits"><summary>经文、历法与图片来源</summary>
+        <p>希伯来原文基于 Westminster Leningrad Codex，按读经表规范节号。<a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener noreferrer">Original work of the Open Scriptures Hebrew Bible</a>。</p>
+        <p>中文采用 <a href="https://ebible.org/bible/details.php?id=cmn-cu89s" target="_blank" rel="noopener noreferrer">eBible 的新标点简体和合本</a>。译本有合节情况，另列原有节号。</p>
+        <p>英文采用 <a href="https://ebible.org/details.php?id=engwebu" target="_blank" rel="noopener noreferrer">World English Bible Updated</a>，按中文合节范围并排显示。</p>
+        <p>历法来自 <a href="https://www.hebcal.com/api-docs/" target="_blank" rel="noopener noreferrer">Hebcal</a>，节期及经段已筛选并加注中文（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。卷轴照片由 <a href="https://commons.wikimedia.org/wiki/File:Closeup_of_Torah_Scroll.jpg" target="_blank" rel="noopener noreferrer">Jacob Gucker</a> 拍摄（CC0）。</p>
+      </details>
+    </div>
+  </footer>
+</body>
+</html>

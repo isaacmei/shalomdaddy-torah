@@ -1,0 +1,12 @@
+{
+  "name": "shalomdaddy-torah",
+  "version": "1.0.0",
+  "description": "An offline Torah reader with parallel Hebrew, Chinese and English text and two weekly reading calendars.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/standalone.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
